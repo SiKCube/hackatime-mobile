@@ -1,0 +1,62 @@
+import StyledText from "@/components/ui/text";
+import { useRouter } from "expo-router";
+import { View } from "react-native";
+import { useTheme } from "../theme/context/theme-ctx-provider";
+import SettingCard from "./setting-card";
+import { type SettingOption } from "./types";
+
+
+export default function SettingsList() {
+  const { theme } = useTheme()
+  const { push } = useRouter()
+
+  const SETTINGS_OPTIONS: SettingOption[] = [
+    {
+      title: "Theme",
+      desc: "One of the sames themes of the original hackatime.",
+      icon: "color-palette",
+      onclick: () => push({
+        pathname: "/in-app/settings/theme"
+      }),
+      children: <StyledText type="seconday">Current theme: <StyledText weight="bold" type="primary">{theme}</StyledText></StyledText>
+    },
+    // {
+    //   title: "Language",
+    //   desc: "Borred of English? Here you can change it.",
+    //   icon: "language",
+    //   onclick: () => push({
+    //     pathname: "/in-app/settings/leng"
+    //   }),
+    // },
+    {
+      title: "Hackawarped",
+      desc: "What you did this year? You can share it!",
+      icon: "timer",
+      onclick: () => push({
+        pathname: "/in-app/settings/hackawarped"
+      }),
+    },
+    {
+      title: "About",
+      desc: "What the hell is Hackatime Mobile?",
+      icon: "information-circle",
+      onclick: () => push({
+        pathname: "/in-app/settings/about"
+      }),
+    },
+  ]
+
+  return (
+    <View style={{ gap: 20 }}>
+      {
+        SETTINGS_OPTIONS.map((opt, i) => <SettingCard
+          key={i}
+          title={opt.title}
+          icon={opt.icon}
+          desc={opt.desc}
+          onclick={opt.onclick}
+        >{opt.children}</SettingCard>)
+      }
+    </View>
+  )
+}
