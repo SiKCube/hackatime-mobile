@@ -3,6 +3,7 @@ import { createContext, useContext, useState } from "react";
 import useDays from "./hooks/useDays";
 import useTopStats from "./hooks/useTopStats";
 import { HackawarpedCtxType } from "./types";
+import { Text } from "react-native";
 
 const DEFAULT: HackawarpedCtxType = {
   slide: 0,
