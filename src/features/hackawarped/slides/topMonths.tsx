@@ -1,0 +1,50 @@
+import StyledCard from "@/components/ui/card"
+import StyledText from "@/components/ui/text"
+import { gethoursAndMinutes } from "@/features/stats/get-stats"
+import { useTheme } from "@/features/theme/context/theme-ctx-provider"
+import { Ionicons } from "@expo/vector-icons"
+import { View } from "react-native"
+import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+
+export default function TopMonths() {
+  const { data } = useHackawarpped()
+  const { themeData } = useTheme()
+
+  const topMonths = data.dateRelated?.topMonths ?? []
+
+  return (
+    <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
+      <View style={{ alignItems: "flex-start" }}>
+        <StyledText size={30} weight="bold">Month <StyledText type="primary" size={30}>tier list</StyledText></StyledText>
+      </View>
+      <View style={{ gap: 20 }}>
+        {topMonths.map((month, i) => {
+          return (
+            <StyledCard important={i === 0} key={i}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 5, justifyContent: "space-between" }}>
+                <StyledText type="seconday">{month.name}</StyledText>
+                {i === 0 ?
+                  <Ionicons name="trophy" size={24} color={themeData.primary} />
+                  :
+                  <StyledText weight="bold" type="primary">{i + 1}</StyledText>
+                }
+              </View>
+              <StyledText type="primary" weight="bold" size={35}>{gethoursAndMinutes(month.secs)}</StyledText>
+              {
+                i == 0 ?
+                  <StyledText size={13} type="seconday">{gethoursAndMinutes(month.secs - topMonths[1].secs)} more that the top 2</StyledText>
+                  :
+                  null
+              }
+            </StyledCard>
+          )
+        })}
+      </View>
+      <StyledCard>
+        {/* <StyledText type="primary" weight="bold" size={25}>{((totalTop3 * 100) / totalSecs).toFixed(2)}%</StyledText> */}
+        <StyledText type="seconday">Of your total time was spend on your tops</StyledText>
+      </StyledCard>
+
+    </View>
+  )
+}

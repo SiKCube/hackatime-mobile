@@ -1,0 +1,50 @@
+import StyledCard from "@/components/ui/card"
+import StyledText from "@/components/ui/text"
+import { gethoursAndMinutes } from "@/features/stats/get-stats"
+import { useTheme } from "@/features/theme/context/theme-ctx-provider"
+import { Ionicons } from "@expo/vector-icons"
+import { View } from "react-native"
+import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+
+export default function TopLengs() {
+  const { data } = useHackawarpped()
+  const { themeData } = useTheme()
+
+  const topLengs = data.general?.top5Lengs ?? []
+  let totalTop5 = 0
+  topLengs.forEach((prj) => { totalTop5 += prj.secs })
+
+  return (
+    <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
+      <View style={{ alignItems: "flex-start" }}>
+        <StyledText size={30} weight="bold">Top 5 <StyledText type="primary" size={30}>languages</StyledText></StyledText>
+      </View>
+      <View style={{ gap: 20, flexDirection: "row", flexWrap: "wrap", justifyContent: "center" }}>
+        {topLengs.map((proj, i) => {
+          return (
+            <StyledCard width={i === 0 ? "100%" : "45%"} important={i === 0} key={i}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 5, justifyContent: "space-between" }}>
+                <StyledText type="seconday">{proj.name}</StyledText>
+                {i === 0 ?
+                  <Ionicons name="trophy" size={24} color={themeData.primary} />
+                  :
+                  <StyledText weight="bold" type="primary">{i + 1}</StyledText>
+                }
+              </View>
+              <StyledText type="primary" weight="bold" size={25}>{gethoursAndMinutes(proj.secs)}</StyledText>
+              {
+                i == 0 ?
+                  <StyledText size={13} type="seconday">{gethoursAndMinutes(proj.secs - topLengs[1].secs)} more that the top 2</StyledText>
+                  :
+                  null
+              }
+            </StyledCard>
+          )
+        })}
+      </View>
+      <StyledCard>
+        <StyledText type="seconday">{gethoursAndMinutes(totalTop5)} spend in this languages</StyledText>
+      </StyledCard>
+    </View>
+  )
+}

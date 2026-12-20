@@ -109,7 +109,11 @@ const getTopMonths = (days: DayType[]): Top[] => {
     }
   })
 
-  return months
+  const sortedMonths = months
+    .sort((a, b) => b.secs - a.secs)
+    .slice(0, 3);
+
+  return sortedMonths
 }
 
 const getWeeks = (days: DayType[]): [Top[], Top] => {
