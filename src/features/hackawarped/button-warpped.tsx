@@ -34,6 +34,7 @@ export default function WarppedButton({ onClick, text, type, disable, fontSize }
       <Animated.View style={{
         width: "100%",
         padding: fontSize,
+        borderRadius: 20,
         gap: 10,
         justifyContent: "center",
         alignItems: "center",

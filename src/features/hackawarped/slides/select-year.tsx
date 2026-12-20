@@ -7,7 +7,7 @@ export default function SelectYear() {
   const { setSlide, setYear } = useHackawarpped()
 
   return (
-    <ScrollView contentContainerStyle={{ gap: 20, margin: 20 }}>
+    <ScrollView contentContainerStyle={{ gap: 20, margin: 20, justifyContent: "center", height: "90%" }}>
       <StyledText size={35} weight="bold">Select a <StyledText size={35} weight="bold" type="primary">year</StyledText></StyledText>
       {
         Array.from({ length: (new Date().getFullYear() + 1) - 2024 }, (_, i) => i).map((_, index) => {
