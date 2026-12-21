@@ -1,16 +1,20 @@
 import Alert from "@/components/alert";
-import LoadingSpinner from "@/components/loading-spinner";
+import LoadingSkeleton from "@/components/loading-skeleton";
+import StyledButton from "@/components/ui/button";
+import StyledText from "@/components/ui/text";
+import { useTheme } from "@/features/theme/context/theme-ctx-provider";
+import { Ionicons } from "@expo/vector-icons";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, View } from "react-native";
 import ContributorCard from "./contributors-card";
 import { ContributorItem } from "./type";
-import { View } from "react-native";
-import StyledText from "@/components/ui/text";
 
 export default function ContributionsList() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState<boolean>(false)
+
+  const { themeData } = useTheme()
 
   const [data, setData] = useState<ContributorItem[]>([])
 
@@ -42,12 +46,21 @@ export default function ContributionsList() {
 
   return (
     <>
-      <StyledText size={20} weight="bold">
-        Contributors
-      </StyledText>
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        <StyledText size={20} weight="bold">
+          Contributors
+        </StyledText>
+        <StyledButton type="primary" onClick={fetch}>
+          <Ionicons
+            name="reload"
+            color={themeData.on_primary}
+          />
+        </StyledButton>
+      </View>
+
       {
         loading ?
-          <LoadingSpinner size={20} />
+          <LoadingSkeleton height={85} />
           :
           error ?
             <Alert
@@ -56,8 +69,10 @@ export default function ContributionsList() {
             />
             :
             <FlatList
+              scrollEnabled={false}
               data={data}
               ItemSeparatorComponent={<View style={{ height: 20 }} />}
+              ListFooterComponent={<View style={{ height: 40 }} />}
               renderItem={(contributior) => <ContributorCard
                 key={contributior.index}
                 {...contributior.item}
