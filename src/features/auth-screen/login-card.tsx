@@ -7,10 +7,11 @@ import { Image } from "expo-image"
 import { View } from "react-native"
 import { useAuthCtx } from "../auth-ctx/auth-ctx-provider"
 import LoadingSpinner from "@/components/loading-spinner"
-import Appi18n from "@/i18n/i18n"
+import { useI18n } from "../i18n/context/i18n-ctx-provider"
 
 export default function LoginCard() {
   const { startLogin, loading, error } = useAuthCtx()
+  const { Traductor } = useI18n()
 
   return (
     <>
@@ -27,17 +28,17 @@ export default function LoginCard() {
               source={require("@/assets/hackatime-mobile.png")}
               style={{ width: 200, height: 200 }}
             />
-            <StyledText textAling="center" weight="bold" size={20}>{Appi18n.t("main.welcome")}
+            <StyledText textAling="center" weight="bold" size={20}>{Traductor?.t("routes./.welcome")}
               <StyledText weight="bold" size={20} type="primary"> Hackatime Mobile</StyledText>
             </StyledText>
           </View>
           <View style={{ gap: 20 }}>
             <StyledText type="seconday">
-              {Appi18n.t("main.start-by")}
-              <StyledTextLink href={"https://hackatime.hackclub.com/"} type="primary"> {Appi18n.t("main.link-to-hackatime")}</StyledTextLink>.
+              {Traductor?.t("routes./.start")}
+              <StyledTextLink href={"https://hackatime.hackclub.com/"} type="primary"> {Traductor?.t("routes./.link-to-hackatime")}</StyledTextLink>.
             </StyledText>
             <StyledButton
-              text={loading ? Appi18n.t("loading") : Appi18n.t("login")}
+              text={loading ? Traductor?.t("generals.loading") : Traductor?.t("routes./.login")}
               type="primary"
               onClick={startLogin}
               disable={loading}

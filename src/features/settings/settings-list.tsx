@@ -4,11 +4,12 @@ import { View } from "react-native";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 import SettingCard from "./setting-card";
 import { type SettingOption } from "./types";
-
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 
 export default function SettingsList() {
   const { theme } = useTheme()
   const { push } = useRouter()
+  const { Traductor } = useI18n()
 
   const SETTINGS_OPTIONS: SettingOption[] = [
     {
@@ -20,14 +21,14 @@ export default function SettingsList() {
       }),
       children: <StyledText type="seconday">Current theme: <StyledText weight="bold" type="primary">{theme}</StyledText></StyledText>
     },
-    // {
-    //   title: "Language",
-    //   desc: "Borred of English? Here you can change it.",
-    //   icon: "language",
-    //   onclick: () => push({
-    //     pathname: "/in-app/settings/leng"
-    //   }),
-    // },
+    {
+      title: "Language",
+      desc: `Borred of ${Traductor?.t("nativeName")}? Here you can change it.`,
+      icon: "language",
+      onclick: () => push({
+        pathname: "/in-app/settings/leng"
+      }),
+    },
     {
       title: "Hackawarped",
       desc: "What you did this year? You can share it!",
