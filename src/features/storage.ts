@@ -1,11 +1,12 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
-export type STORE_KEYS_TYPE = "usermetadata" | "notis" | "theme"
+export type STORE_KEYS_TYPE = "usermetadata" | "notis" | "theme" | "leng"
 
 export const STORE_KEYS = {
   usermetadata: "usermetadata",
   notis: "notis",
-  theme: "theme"
+  theme: "theme",
+  leng: "leng"
 }
 
 export async function storeData(key: STORE_KEYS_TYPE, data: string) {
