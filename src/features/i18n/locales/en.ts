@@ -95,7 +95,24 @@ const ENGLISH: LengJSON = {
       },
     },
     "/in-app/settings": {
-      welcome: "asdas"
+      title: "Your Settings",
+      logout: {
+        btn: "Log out",
+        loading: "Logging out..."
+      },
+      theme: {
+        title: "Theme (%{theme})",
+        desc: "One of the sames themes of the original hackatime.",
+      },
+      language: {
+        title: "Language",
+        desc: "Bored of English? Here you can change it."
+      },
+      hackawarpedDesc: "What you did this year?",
+      about: {
+        title: "About",
+        desc: "What the hell is Hackatime Mobile?"
+      }
     },
     "/in-app/settings/about": {
       welcome: "asdas"

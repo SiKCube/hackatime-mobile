@@ -13,17 +13,16 @@ export default function SettingsList() {
 
   const SETTINGS_OPTIONS: SettingOption[] = [
     {
-      title: "Theme",
-      desc: "One of the sames themes of the original hackatime.",
+      title: Traductor!.t("routes./in-app/settings.theme.title", { theme: theme }),
+      desc: Traductor!.t("routes./in-app/settings.theme.desc"),
       icon: "color-palette",
       onclick: () => push({
         pathname: "/in-app/settings/theme"
       }),
-      children: <StyledText type="seconday">Current theme: <StyledText weight="bold" type="primary">{theme}</StyledText></StyledText>
     },
     {
-      title: "Language",
-      desc: `Borred of ${Traductor?.t("nativeName")}? Here you can change it.`,
+      title: Traductor!.t("routes./in-app/settings.language.title"),
+      desc: Traductor!.t("routes./in-app/settings.language.desc"),
       icon: "language",
       onclick: () => push({
         pathname: "/in-app/settings/leng"
@@ -31,15 +30,15 @@ export default function SettingsList() {
     },
     {
       title: "Hackawarped",
-      desc: "What you did this year? You can share it!",
+      desc: Traductor!.t("routes./in-app/settings.hackawarpedDesc"),
       icon: "timer",
       onclick: () => push({
         pathname: "/in-app/settings/hackawarped"
       }),
     },
     {
-      title: "About",
-      desc: "What the hell is Hackatime Mobile?",
+      title: Traductor!.t("routes./in-app/settings.about.title"),
+      desc: Traductor!.t("routes./in-app/settings.about.desc"),
       icon: "information-circle",
       onclick: () => push({
         pathname: "/in-app/settings/about"

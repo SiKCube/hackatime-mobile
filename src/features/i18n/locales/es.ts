@@ -95,7 +95,24 @@ const SPANISH: LengJSON = {
       },
     },
     "/in-app/settings": {
-      welcome: "asdas"
+      title: "Tus Ajustes",
+      logout: {
+        btn: "Cerrar sesion",
+        loading: "Cerrando sesion..."
+      },
+      theme: {
+        title: "Tema (%{theme})",
+        desc: "Uno de los mismos del Hackatime original.",
+      },
+      language: {
+        title: "Lenguaje",
+        desc: "Aburrido del Español? Aqui puedes cambiarlo."
+      },
+      hackawarpedDesc: "Que hiciste este año?",
+      about: {
+        title: "Nosotros",
+        desc: "Que pedo con Hackatime Mobile?"
+      }
     },
     "/in-app/settings/about": {
       welcome: "asdas"
