@@ -79,7 +79,11 @@ const ENGLISH: LengJSON = {
       welcome: "asdas"
     },
     "/in-app/projects": {
-      welcome: "asdas"
+      title: "Projects",
+      resume: "You've spent %{time} coding across active projects",
+      projectCard: {
+        lastHeartBeat: "Last heartbeat: %{time} ago",
+      },
     },
     "/in-app/settings": {
       welcome: "asdas"

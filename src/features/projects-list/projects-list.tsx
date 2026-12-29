@@ -4,6 +4,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { FlatList, RefreshControl, View } from "react-native";
 import { useAuthCtx } from "../auth-ctx/auth-ctx-provider";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { gethoursAndMinutes } from "../stats/get-stats";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 import ProjectCard, { Project } from "./project-card";
@@ -41,6 +42,7 @@ export default function ProjectsList() {
 
   const { user, userApikey } = useAuthCtx()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const getProjectList = async (username: string, apikey: string) => {
     try {
@@ -89,14 +91,15 @@ export default function ProjectsList() {
       style={{ gap: 20, flexDirection: "column", padding: 20 }}
     >
       <View>
-        <StyledText size={20} weight="bold"><StyledText weight="bold" size={20} type="primary">Your</StyledText> Projects</StyledText>
+        <StyledText size={20} weight="bold">
+          {Traductor?.t("routes./in-app/projects.title")}
+        </StyledText>
+        
         <StyledText>{error}</StyledText>
         {
           !loading && projectsList ?
             <StyledText>
-              You've spent
-              <StyledText weight="bold" type="primary"> {getSpentTime(projectsList)} </StyledText>
-              coding across active projects
+              {Traductor?.t("routes./in-app/projects.resume", { time: getSpentTime(projectsList) })}
             </StyledText>
             :
             <LoadingSkeleton

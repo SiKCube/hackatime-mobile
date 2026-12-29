@@ -4,6 +4,7 @@ import StyledCard from "@/components/ui/card";
 import StyledText from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { Linking, View } from "react-native";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { gethoursAndMinutes } from "../stats/get-stats";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 
@@ -18,6 +19,7 @@ export interface Project {
 
 export default function ProjectCard({ name, archived, languages, total_seconds, repo_url, last_heartbeat }: Project) {
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   return (
     <StyledCard>
@@ -34,9 +36,8 @@ export default function ProjectCard({ name, archived, languages, total_seconds, 
       <View style={{ flexDirection: "row", justifyContent: "flex-start", gap: 3, alignItems: "center" }}>
         <Ionicons name="time" size={20} color={themeData.primary} />
         <StyledText size={13} type="seconday">
-          Last heartbeat:
-          <StyledText type="primary" size={13}> {gethoursAndMinutes((Date.now() - last_heartbeat.getTime()) / 1000)} </StyledText>
-          ago
+          {Traductor?.t("routes./in-app/projects.projectCard.lastHeartBeat",
+            { time: gethoursAndMinutes((Date.now() - last_heartbeat.getTime()) / 1000) })}
         </StyledText>
       </View>
       <StyledText size={13} type="seconday">
