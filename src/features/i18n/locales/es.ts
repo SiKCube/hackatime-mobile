@@ -70,7 +70,16 @@ const SPANISH: LengJSON = {
       },
     },
     "/in-app/leaderboard": {
-      welcome: "asdas"
+      title: "Tablero",
+      search: "Busqueda",
+      daily: "Diario",
+      weekly: "Semanal",
+      updated: {
+        justNow: "Actualizado justo ahora",
+        minAgo: "Actualizado hace ${time} minutos",
+        hourAgo: "Updated hace ${time} horas"
+      },
+      notAvailable: "Datos no disponibles"
     },
     "/in-app/streak": {
       welcome: "asdas"

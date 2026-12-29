@@ -6,31 +6,16 @@ import StyledText from "@/components/ui/text";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { FlatList, RefreshControl, View } from "react-native";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 import BoardItem from "./board-item";
 import { MainReqLeaderboard } from "./types";
-
-const getTimeAgo = (dateString: string) => {
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-
-  let timeAgo = "";
-  if (diffInSeconds < 60) {
-    timeAgo = `just now`;
-  } else if (diffInSeconds < 3600) {
-    timeAgo = `${Math.floor(diffInSeconds / 60)} minutes ago`;
-  } else {
-    timeAgo = `${Math.floor(diffInSeconds / 3600)} hours ago`;
-  }
-
-  return timeAgo;
-}
 
 export default function Board() {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
   const [leaderboard, setLeaderboard] = useState<MainReqLeaderboard | null>(null)
+  const { Traductor } = useI18n()
 
   const [period, setPeriod] = useState<"daily" | "weekly">("daily")
 
@@ -39,6 +24,23 @@ export default function Board() {
   const [timeAgo, setTimeAgo] = useState<string>("")
 
   const { themeData } = useTheme()
+
+  const getTimeAgo = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+
+    let timeAgo = "";
+    if (diffInSeconds < 60) {
+      timeAgo = Traductor!.t("routes./in-app/leaderboard.updated.justNow");
+    } else if (diffInSeconds < 3600) {
+      timeAgo = Traductor!.t("routes./in-app/leaderboard.updated.minAgo", { time: Math.floor(diffInSeconds / 60) });
+    } else {
+      timeAgo = Traductor!.t("routes./in-app/leaderboard.updated.hourAgo", { time: Math.floor(diffInSeconds / 3600) });
+    }
+
+    return timeAgo;
+  }
 
   const getLeadboard = async (type: "daily" | "weekly") => {
     try {
@@ -84,10 +86,10 @@ export default function Board() {
   return (
     <>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <StyledText weight="bold" size={20}>Leaderbaord</StyledText>
+        <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app/leaderboard.title")}</StyledText>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <OptionBtn
-            text="Daily"
+            text={Traductor!.t("routes./in-app/leaderboard.daily")}
             icon="sunny"
             onClick={() => setPeriod("daily")}
             disable={loading}
@@ -95,7 +97,7 @@ export default function Board() {
             selectedKey="daily"
           />
           <OptionBtn
-            text="Weekly"
+            text={Traductor!.t("routes./in-app/leaderboard.weekly")}
             icon="calendar"
             onClick={() => setPeriod("weekly")}
             disable={loading}
@@ -121,7 +123,7 @@ export default function Board() {
                 ListHeaderComponent={
                   <View style={{ marginBottom: 10, gap: 5 }}>
                     <StyledInput
-                      placeholder="Search"
+                      placeholder={Traductor!.t("routes./in-app/leaderboard.search")}
                       keyboardType="default"
                       change={search}
                       setChange={setSearch}
@@ -129,7 +131,7 @@ export default function Board() {
                     />
                     {leaderboard?.generated_at &&
                       <StyledText size={13} type="seconday">
-                        Updated {timeAgo}
+                        {timeAgo}
                       </StyledText>}
                   </View>
                 }
@@ -163,7 +165,7 @@ export default function Board() {
               />
             ) : (
               <StyledCard>
-                <StyledText type="error">No data available</StyledText >
+                <StyledText type="error">{Traductor?.t("routes./app-in/leaderboard.notAvailable")}</StyledText >
               </StyledCard >
             )
       }

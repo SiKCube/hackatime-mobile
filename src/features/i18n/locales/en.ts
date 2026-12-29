@@ -70,7 +70,16 @@ const ENGLISH: LengJSON = {
       },
     },
     "/in-app/leaderboard": {
-      welcome: "asdas"
+      title: "Leaderboard",
+      search: "Search",
+      daily: "Daily",
+      weekly: "Weekly",
+      updated: {
+        justNow: "Updated just now",
+        minAgo: "Updated ${time} minutes ago",
+        hourAgo: "Updated ${time} hours ago"
+      },
+      notAvailable: "No data available"
     },
     "/in-app/streak": {
       welcome: "asdas"
