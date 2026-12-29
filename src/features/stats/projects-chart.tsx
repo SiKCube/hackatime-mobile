@@ -5,6 +5,7 @@ import StyledText from "@/components/ui/text";
 import { useEffect, useState } from "react";
 import { View } from 'react-native';
 import { BarChart } from "react-native-chart-kit/v2";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useStatsCtx } from "./context/statsCtxProvider";
 import { gethoursAndMinutes } from './get-stats';
 
@@ -18,6 +19,7 @@ interface ChartBarType {
 export default function ProjectsChart() {
   const [chartData, setChartData] = useState<ChartDataType | null>(null)
   const { totalStats, loading, error } = useStatsCtx()
+  const { Traductor } = useI18n()
 
   useEffect(() => {
     if (totalStats?.projects) {
@@ -34,7 +36,7 @@ export default function ProjectsChart() {
 
   return (
     <StyledCard>
-      <StyledText size={20} weight="bold">Project Durations</StyledText>
+      <StyledText size={20} weight="bold">{Traductor?.t("routes./in-app.projectDurations")}</StyledText>
       <Alert type="error" msg={error} />
       <View style={{ flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
         {

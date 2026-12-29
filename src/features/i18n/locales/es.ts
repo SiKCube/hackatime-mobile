@@ -1,4 +1,4 @@
-import { LengJSON } from "../type";
+import { LengJSON } from "./type";
 
 const SPANISH: LengJSON = {
   name: "Spanish",
@@ -8,12 +8,66 @@ const SPANISH: LengJSON = {
   routes: {
     "/": {
       welcome: "Bienvenido a",
-      start: "Empieza iniciando sesion con tu",
-      "link-to-hackatime": "cuenta de Hackatime",
-      login: "Iniciar sesion"
+      start: "Empieza por iniciar sesión con tu",
+      "link-to-hackatime": "Cuenta de Hackatime",
+      login: "Iniciar sesión"
     },
     "/in-app": {
-      welcome: "asdas"
+      indexHeader: {
+        keepTrack: "Controla",
+        your: "Tu",
+        codingTime: "Tiempo Programando"
+      },
+      periods: {
+        allTime: "Todo el tiempo",
+        thisYear: "Este año",
+        today: "Hoy",
+        yesterday: "Ayer",
+        thisWeek: "Esta semana",
+        thisMonth: "Este mes",
+        last30days: "Ultimos 30 dias",
+        last12months: "Ultimos 12 meses"
+      },
+      topCards: {
+        totalTime: "Tiempo total",
+        topLeng: "Mejor lenguaje",
+        topProject: "Mejor proyecto"
+      },
+      projectDurations: "Duración de projectos",
+      topLanguages: "Lenguajes",
+      projectTimeline: "Linea de tiempo",
+      rhythm: {
+        title: "Ritmo the programación",
+        hour: "Hora"
+      },
+      codingTimeToday: {
+        title: "Tiempo programando hoy",
+        desc: "Comparado con tus ultimos ocho dias",
+        responses: {
+          below: "%{score}% debajo del diario usual",
+          perfect: "PERFECTO!",
+          timeToCode: "A PROGRAMAR! No has programado hoy",
+          above: "+%{score}% arriba del diaro usual"
+        },
+        total: "Hoy %{time}",
+        usual: "Usual %{time}"
+      },
+      avarageCoding: {
+        title: "Promedio de tiempo de programar por dia",
+        across: "Atraves de %{period}",
+        perDayAcross: "por dia atraves de %{days} dias",
+        total: "Total %{time}"
+      },
+      iavshuman: {
+        title: "IA vs Programacion humana",
+        funnyFrase: "Mejor a mano?",
+        iacoding: "Programacion con IA ",
+        humanCoding: "Programacion humana",
+      },
+      developmentActivity: {
+        title: "Actividad de desarrollo",
+        currentYear: "Año actual"
+      },
     },
     "/in-app/leaderboard": {
       welcome: "asdas"
@@ -49,7 +103,14 @@ const SPANISH: LengJSON = {
   generals: {
     error: "Error",
     loading: "Cargando"
-  }
+  },
+  navbar: {
+    home: "Inicio",
+    projects: "Proyectos",
+    leaderboard: "Tablero",
+    goal: "Objetivos",
+    settings: "Ajustes"
+  } 
 }
 
 export default SPANISH

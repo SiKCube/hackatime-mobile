@@ -1,17 +1,17 @@
+import Alert from "@/components/alert";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import StyledCard from "@/components/ui/card";
 import StyledText from "@/components/ui/text";
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider";
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { BarChart } from "react-native-chart-kit/v2";
 import { Rect } from "react-native-svg";
-import { useAuthCtx } from "../../auth-ctx/auth-ctx-provider";
-import { gethoursAndMinutes } from "../get-stats";
-import { getWeeklyStats } from "./getWeeklyStats";
-import type { StatWithWeekNum } from "../stats";
-import axios from "axios";
-import Alert from "@/components/alert";
 import { useStatsCtx } from "../context/statsCtxProvider";
+import { gethoursAndMinutes } from "../get-stats";
+import type { StatWithWeekNum } from "../stats";
+import { getWeeklyStats } from "./getWeeklyStats";
 
 const filterChartData = (weeklyStats: StatWithWeekNum[]) => {
   let chartData: Record<string, number | string>[] = []
@@ -64,8 +64,9 @@ export default function WeeklyProjectsTimeline({ startDate, endDate, projects }:
 
   const [weeklyStats, setWeeklyStats] = useState<StatWithWeekNum[] | null>(null)
   const [projectsNames, setProjectsNames] = useState<string[] | null>(null)
+  const { Traductor } = useI18n()
 
-  const {username, userApikey} = useStatsCtx()
+  const { username, userApikey } = useStatsCtx()
 
   const getWeekly = async (username: string, apikey: string | null, startDate: Date, endDate: Date) => {
     try {
@@ -98,8 +99,7 @@ export default function WeeklyProjectsTimeline({ startDate, endDate, projects }:
 
   return (
     <StyledCard>
-      <StyledText size={20} weight="bold">Project Timeline</StyledText>
-      <StyledText size={15} type="seconday">Peer week</StyledText>
+      <StyledText size={20} weight="bold">{Traductor?.t("routes./in-app.projectTimeline")}</StyledText>
       <Alert msg={error} type="error" />
       <View style={{ flexDirection: "column", justifyContent: "center", alignItems: 'center' }}>
         {

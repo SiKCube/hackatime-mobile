@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useStatsCtx } from "./context/statsCtxProvider";
 import { gethoursAndMinutes, getStats } from "./get-stats";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 
 export interface SpansRequest {
   spans: Spans[];
@@ -34,6 +35,7 @@ const getDaysBetweenDates = (startDate: Date, endDate: Date): number => {
 
 export default function AvarageCoding({ start_date, end_date }: Props) {
   const { projects, includeIA, selectedPeriodName, username, userApikey } = useStatsCtx()
+  const { Traductor } = useI18n()
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
@@ -78,8 +80,8 @@ export default function AvarageCoding({ start_date, end_date }: Props) {
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>Average Coding Time Per Day</StyledText>
-      <StyledText type="seconday" size={15}>Across {selectedPeriodName}</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.avarageCoding.title")}</StyledText>
+      <StyledText type="seconday" size={15}>{Traductor?.t("routes./in-app.avarageCoding.across", { period: selectedPeriodName })}</StyledText>
       <Alert msg={error} type="error" />
       {
         !loading && chartData && !error ?
@@ -89,12 +91,13 @@ export default function AvarageCoding({ start_date, end_date }: Props) {
                 {gethoursAndMinutes(chartData.promedio)}
               </StyledText>
               <StyledText type="seconday" weight="bold" size={15}>
-                per day across {getDaysBetweenDates(start_date, end_date)} days
+                {Traductor?.t("routes./in-app.avarageCoding.perDayAcross",
+                  { days: getDaysBetweenDates(start_date, end_date) })}
               </StyledText>
             </View>
             <StyledText type="seconday" weight="bold">
-              <StyledText weight="bold">{gethoursAndMinutes(chartData.total)} </StyledText>
-              total
+              {Traductor?.t("routes./in-app.avarageCoding.total",
+                { time: gethoursAndMinutes(chartData.total) })}
             </StyledText>
           </View>
           :

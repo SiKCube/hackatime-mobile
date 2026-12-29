@@ -4,11 +4,11 @@ import StyledCard from "@/components/ui/card";
 import StyledText from "@/components/ui/text";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { useAuthCtx } from "../auth-ctx/auth-ctx-provider";
-import { useTheme } from "../theme/context/theme-ctx-provider";
-import { gethoursAndMinutes, getStats } from "./get-stats";
 import Svg, { Rect } from "react-native-svg";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
+import { useTheme } from "../theme/context/theme-ctx-provider";
 import { useStatsCtx } from "./context/statsCtxProvider";
+import { gethoursAndMinutes, getStats } from "./get-stats";
 
 export interface MainRequest {
   total_seconds: number
@@ -51,6 +51,7 @@ interface Props {
 export default function IaVsHumanChart({ start_date, end_date }: Props) {
   const { themeData } = useTheme()
   const { projects, includeIA, username, userApikey } = useStatsCtx()
+  const { Traductor } = useI18n()
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
@@ -106,8 +107,8 @@ export default function IaVsHumanChart({ start_date, end_date }: Props) {
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>AI vs Human Coding</StyledText>
-      <StyledText type="seconday" size={15}>Better by hand?</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.iavshuman.title")}</StyledText>
+      <StyledText type="seconday" size={15}>{Traductor?.t("routes./in-app.iavshuman.funnyFrase")}</StyledText>
       <Alert msg={error} type="error" />
       {
         !loading && chartData ?
@@ -134,14 +135,14 @@ export default function IaVsHumanChart({ start_date, end_date }: Props) {
               <View style={{ flexDirection: "column", justifyContent: "flex-start" }}>
                 <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10 }}>
                   <View style={{ width: 10, height: 10, backgroundColor: themeData.primary, borderRadius: 100 }} />
-                  <StyledText size={13} type="seconday">IA coding</StyledText>
+                  <StyledText size={13} type="seconday">{Traductor?.t("routes./in-app.iavshuman.iacoding")}</StyledText>
                 </View>
                 <StyledText weight="bold" size={20}>{chartData[1].porcentage}%</StyledText>
                 <StyledText size={13} type="seconday">{chartData[1].texttime}</StyledText>
               </View>
               <View>
                 <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10 }}>
-                  <StyledText size={13} type="seconday">Human coding</StyledText>
+                  <StyledText size={13} type="seconday">{Traductor?.t("routes./in-app.iavshuman.humanCoding")}</StyledText>
                   <View style={{ width: 10, height: 10, backgroundColor: themeData.blue, borderRadius: 100 }} />
                 </View>
                 <StyledText weight="bold" size={20}>{chartData[0].porcentage}%</StyledText>

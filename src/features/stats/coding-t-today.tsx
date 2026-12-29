@@ -5,6 +5,7 @@ import StyledText from "@/components/ui/text";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { ProgressRing } from "react-native-chart-kit/v2";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 import { useStatsCtx } from "./context/statsCtxProvider";
 import { getFirstDateOfTheWeekByISOString } from "./date-picker";
@@ -31,6 +32,7 @@ interface ChartData {
 export default function CodingTimeTodayChart() {
   const { projects, includeIA, username, userApikey } = useStatsCtx()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
@@ -95,8 +97,8 @@ export default function CodingTimeTodayChart() {
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>Coding Time Today</StyledText>
-      <StyledText type="seconday" size={15}>Compared with your last eight days</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.codingTimeToday.title")}</StyledText>
+      <StyledText type="seconday" size={15}>{Traductor?.t("routes./in-app.codingTimeToday.desc")}</StyledText>
       <Alert msg={error} type="error" />
       {
         !loading && chartData && !error ?
@@ -111,28 +113,28 @@ export default function CodingTimeTodayChart() {
               {
                 Math.floor(chartData.score * 100) < 100 ?
                   <StyledText type="error" weight="bold">
-                    {100 - Math.floor(chartData.score * 100)}% below usual daily total
+                    {Traductor?.t("routes./in-app.codingTimeToday.responses.below", { score: (100 - Math.floor(chartData.score * 100)) })}
                   </StyledText>
                   :
                   Math.floor(chartData.score * 100) === 100 ?
                     <StyledText type="success" weight="bold">
-                      PERFECT!
+                      {Traductor?.t("routes./in-app.codingTimeToday.responses.perfect")}
                     </StyledText>
                     :
                     Math.floor(chartData.score * 100) === 0 ?
                       <StyledText type="error" weight="bold">
-                        TIME to CODE! You have not coded today
+                        {Traductor?.t("routes./in-app.codingTimeToday.responses.timeToCode")}
                       </StyledText>
                       :
                       <StyledText type="success" weight="bold">
-                        +{Math.floor((chartData.score * 100) - 100)}% above usual daily total
+                        {Traductor?.t("routes./in-app.codingTimeToday.responses.above", { score: Math.floor((chartData.score * 100) - 100) })}
                       </StyledText>
               }
             </View>
             <View style={{ flexDirection: "row", gap: 4, justifyContent: "center", alignItems: "center" }}>
-              <StyledText type="seconday" size={17}>Today {gethoursAndMinutes(chartData.today)}</StyledText>
+              <StyledText type="seconday" size={17}>{Traductor?.t("routes./in-app.codingTimeToday.total", { time: gethoursAndMinutes(chartData.today) })}</StyledText>
               <View style={{ width: 4, height: 4, backgroundColor: themeData.secondary, borderRadius: 100 }} />
-              <StyledText type="seconday" size={15}>Usual {gethoursAndMinutes(chartData.promedio)}</StyledText>
+              <StyledText type="seconday" size={15}>{Traductor?.t("routes./in-app.codingTimeToday.usual", { time: gethoursAndMinutes(chartData.promedio) })}</StyledText>
             </View>
           </View>
           :

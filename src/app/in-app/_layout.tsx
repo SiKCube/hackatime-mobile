@@ -1,3 +1,4 @@
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider";
 import { useTheme } from "@/features/theme/context/theme-ctx-provider";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs, usePathname } from "expo-router";
@@ -6,6 +7,7 @@ import { ChartKitProvider } from "react-native-chart-kit/v2";
 export default function AppTabLayout() {
   const { themeData, chartTheme } = useTheme()
   const pathname = usePathname()
+  const { Traductor } = useI18n()
 
   return (
     <ChartKitProvider preset={"chartTheme"} presets={{ chartTheme }}>
@@ -27,7 +29,7 @@ export default function AppTabLayout() {
         <Tabs.Screen
           name="index"
           options={{
-            title: "Home",
+            title: Traductor?.t("navbar.home"),
             tabBarIcon: ({ focused, color }) => focused ?
               <Ionicons name="home" size={24} color={color} />
               :
@@ -37,7 +39,7 @@ export default function AppTabLayout() {
         <Tabs.Screen
           name="projects"
           options={{
-            title: "Projects",
+            title: Traductor?.t("navbar.projects"),
             tabBarIcon: ({ focused, color }) => focused ?
               <Ionicons name="list-circle" size={24} color={color} />
               :
@@ -47,7 +49,7 @@ export default function AppTabLayout() {
         <Tabs.Screen
           name="leaderboard"
           options={{
-            title: "Leaderboard",
+            title: Traductor?.t("navbar.leaderboard"),
             tabBarIcon: ({ focused, color }) => focused ?
               <Ionicons name="podium" size={24} color={color} />
               :
@@ -57,7 +59,7 @@ export default function AppTabLayout() {
         <Tabs.Screen
           name="streak"
           options={{
-            title: "Goals",
+            title: Traductor?.t("navbar.goal"),
             tabBarIcon: ({ focused, color }) => focused ?
               <Ionicons name="flame" size={24} color={color} />
               :
@@ -67,7 +69,7 @@ export default function AppTabLayout() {
         <Tabs.Screen
           name="settings"
           options={{
-            title: "Settings",
+            title: Traductor?.t("navbar.settings"),
             tabBarIcon: ({ focused, color }) => focused ?
               <Ionicons name="settings" size={24} color={color} />
               :

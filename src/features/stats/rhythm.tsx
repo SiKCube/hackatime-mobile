@@ -6,10 +6,10 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Svg, { Rect } from "react-native-svg";
-import { useAuthCtx } from "../auth-ctx/auth-ctx-provider";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useTheme } from "../theme/context/theme-ctx-provider";
-import { gethoursAndMinutes } from "./get-stats";
 import { useStatsCtx } from "./context/statsCtxProvider";
+import { gethoursAndMinutes } from "./get-stats";
 
 export interface SpansRequest {
   spans: Span[];
@@ -52,6 +52,7 @@ export default function RhythmChart({ start_date, end_date }: Props) {
 
   const { projects, username, userApikey } = useStatsCtx()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const getSpans = async (username: string, apikey: string | null) => {
     try {
@@ -120,7 +121,7 @@ export default function RhythmChart({ start_date, end_date }: Props) {
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>Coding Rhythm</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.rhythm.title")}</StyledText>
       <Alert type="error" msg={error} />
       <Pressable style={{ flexDirection: "column", justifyContent: "center", alignItems: "center" }}
         onPress={() => setSelectedHour(null)}>
@@ -133,7 +134,7 @@ export default function RhythmChart({ start_date, end_date }: Props) {
               }}>
                 <View style={{ width: (CELL_SIZE + 3) * 27, gap: GAP, marginBottom: 15 }}>
                   <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "center" }}>
-                    <Text style={{ width: 35, opacity: 0 }}>Hour</Text>
+                    <Text style={{ width: 35, opacity: 0 }}>{Traductor?.t("routes./in-app.rhythm.hour")}</Text>
                     <View style={{ width: (CELL_SIZE + GAP) * 24, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                       {
                         TIMES.map((v) => <Text style={{ fontSize: 10, opacity: 0.7, color: themeData.secondary }} key={v}>{v}</Text>)

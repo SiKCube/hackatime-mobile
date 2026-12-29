@@ -1,6 +1,7 @@
 import StyledText from "@/components/ui/text"
 import { RefreshControl, ScrollView, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
+import { useI18n } from "../i18n/context/i18n-ctx-provider"
 import AvarageCoding from "../stats/average-coding"
 import CodingTimeTodayChart from "../stats/coding-t-today"
 import { useStatsCtx } from "../stats/context/statsCtxProvider"
@@ -17,6 +18,7 @@ import { useTheme } from "../theme/context/theme-ctx-provider"
 export default function GeneralPanel() {
   const { startDate, endDate, selectedPeriod, loadStats, loading } = useStatsCtx()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   return (
     <SafeAreaView>
@@ -33,9 +35,9 @@ export default function GeneralPanel() {
         }
       >
         <StyledText weight="bold" size={20}>
-          Keep Track Of
-          <StyledText size={20} type="primary" weight="bold"> Your </StyledText>
-          Coding Time
+          {Traductor?.t("routes./in-app.indexHeader.keepTrack")}
+          <StyledText size={20} type="primary" weight="bold"> {Traductor?.t("routes./in-app.indexHeader.your")} </StyledText>
+          {Traductor?.t("routes./in-app.indexHeader.codingTime")}
         </StyledText>
         <TopList />
         <ProjectsChart />

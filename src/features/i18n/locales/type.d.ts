@@ -9,5 +9,12 @@ export type LengJSON = {
   generals: {
     loading: string,
     error: string,
+  },
+  navbar: {
+    home: string,
+    projects: string,
+    leaderboard: string,
+    goal: string,
+    settings: string
   }
 }

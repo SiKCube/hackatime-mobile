@@ -5,6 +5,7 @@ import StyledText from "@/components/ui/text";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { PieChart } from "react-native-chart-kit/v2";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useTheme } from "../theme/context/theme-ctx-provider";
 import { useStatsCtx } from "./context/statsCtxProvider";
 import { gethoursAndMinutes } from "./get-stats";
@@ -24,6 +25,7 @@ export default function LenguajesPie() {
 
   const { totalStats, loading, error } = useStatsCtx()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   useEffect(() => {
     if (totalStats?.languages) {
@@ -43,7 +45,7 @@ export default function LenguajesPie() {
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>Languages</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.topLanguages")}</StyledText>
       <Alert type="error" msg={error} />
       <View style={{ flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
         {

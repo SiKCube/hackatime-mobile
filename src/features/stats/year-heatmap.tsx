@@ -4,16 +4,18 @@ import StyledText from "@/components/ui/text";
 import { useState } from "react";
 import { ScrollView } from "react-native";
 import { SvgUri } from "react-native-svg";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { useStatsCtx } from "./context/statsCtxProvider";
 
 export default function YearHeatMap({ labels }: { labels?: boolean }) {
   const { username } = useStatsCtx()
   const [error, setError] = useState<string | null>(null)
+  const { Traductor } = useI18n()
 
   return (
     <StyledCard>
-      <StyledText weight="bold" size={20}>Development Activity</StyledText>
-      <StyledText size={15} type="seconday">Last 365 days</StyledText>
+      <StyledText weight="bold" size={20}>{Traductor?.t("routes./in-app.developmentActivity.title")}</StyledText>
+      <StyledText size={15} type="seconday">{Traductor?.t("routes./in-app.developmentActivity.currentYear")}</StyledText>
       <Alert type="error" msg={error} />
       {
         !error ?

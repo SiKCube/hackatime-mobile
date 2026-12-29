@@ -5,6 +5,7 @@ import { useStatsCtx } from "../context/statsCtxProvider";
 import { gethoursAndMinutes } from "../get-stats";
 import TopCard from "./top-card";
 import Alert from "@/components/alert";
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider";
 
 interface Tops {
   total_time_secs: number
@@ -15,6 +16,7 @@ interface Tops {
 export default function TopList() {
   const { totalStats, loading, error } = useStatsCtx()
   const [tops, setTops] = useState<Tops | null>(null)
+  const { Traductor } = useI18n()
 
   useEffect(() => {
     if (totalStats) {
@@ -49,16 +51,16 @@ export default function TopList() {
         !loading && tops ?
           <>
             <TopCard
-              title="Total time"
+              title={Traductor?.t("routes./in-app.topCards.totalTime")}
               value={gethoursAndMinutes(tops.total_time_secs)}
               important
             />
             <TopCard
-              title="Top language"
+              title={Traductor?.t("routes./in-app.topCards.topLeng")}
               value={tops.top_language}
             />
             <TopCard
-              title="Top project"
+              title={Traductor?.t("routes./in-app.topCards.topProject")}
               value={tops.top_project}
             />
           </>

@@ -1,4 +1,4 @@
-import { LengJSON } from "../type";
+import { LengJSON } from "./type";
 
 const ENGLISH: LengJSON = {
   name: "English",
@@ -13,7 +13,61 @@ const ENGLISH: LengJSON = {
       login: "Login"
     },
     "/in-app": {
-      welcome: "asdas"
+      indexHeader: {
+        keepTrack: "Keep Track Of",
+        your: "Your",
+        codingTime: "Coding Time"
+      },
+      periods: {
+        allTime: "All time",
+        thisYear: "This year",
+        today: "Today",
+        yesterday: "Yesterday",
+        thisWeek: "This week",
+        thisMonth: "This month", 
+        last30days: "Last 30 days",
+        last12months: "Last 12 months"
+      },
+      topCards: {
+        totalTime: "Total time",
+        topLeng: "Top language",
+        topProject: "Top Project"
+      },
+      projectDurations: "Project Durations",
+      topLanguages: "Languages",
+      projectTimeline: "Project Timeline",
+      rhythm: {
+        title: "Coding Rhythm",
+        hour: "Hour"
+      },
+      codingTimeToday: {
+        title: "Coding Time Today",
+        desc: "Compared with your last eight days",
+        responses: {
+          below: "%{score}% below usual daily total",
+          perfect: "PERFECT!",
+          timeToCode: "TIME TO CODE! You have not coded today",
+          above: "+%{score}% above usual daily total"
+        },
+        total: "Today %{time}",
+        usual: "Usual %{time}"
+      },
+      avarageCoding: {
+        title: "Average Coding Time Per Day",
+        across: "Across %{period}",
+        perDayAcross: "per day across %{days} days",
+        total: "Total %{time}"
+      },
+      iavshuman: {
+        title: "AI vs Human Coding",
+        funnyFrase: "Better by hand?",
+        iacoding: "AI coding",
+        humanCoding: "Human coding",
+      },
+      developmentActivity: {
+        title: "Development Activity",
+        currentYear: "Current year"
+      },
     },
     "/in-app/leaderboard": {
       welcome: "asdas"
@@ -49,7 +103,14 @@ const ENGLISH: LengJSON = {
   generals: {
     error: "Error",
     loading: "Loading"
-  }
+  },
+  navbar: {
+    home: "Home",
+    projects: "Projects",
+    leaderboard: "Leaderboard",
+    goal: "Goals",
+    settings: "Settings"
+  } 
 }
 
 export default ENGLISH
