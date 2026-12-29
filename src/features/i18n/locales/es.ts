@@ -76,8 +76,8 @@ const SPANISH: LengJSON = {
       weekly: "Semanal",
       updated: {
         justNow: "Actualizado justo ahora",
-        minAgo: "Actualizado hace ${time} minutos",
-        hourAgo: "Updated hace ${time} horas"
+        minAgo: "Actualizado hace %{time} minutos",
+        hourAgo: "Updated hace %{time} horas"
       },
       notAvailable: "Datos no disponibles"
     },

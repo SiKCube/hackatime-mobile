@@ -76,8 +76,8 @@ const ENGLISH: LengJSON = {
       weekly: "Weekly",
       updated: {
         justNow: "Updated just now",
-        minAgo: "Updated ${time} minutes ago",
-        hourAgo: "Updated ${time} hours ago"
+        minAgo: "Updated %{time} minutes ago",
+        hourAgo: "Updated %{time} hours ago"
       },
       notAvailable: "No data available"
     },
