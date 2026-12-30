@@ -5,6 +5,7 @@ import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function TopMonths() {
   const { data } = useHackawarpped()
@@ -14,9 +15,11 @@ export default function TopMonths() {
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
-      <View style={{ alignItems: "flex-start" }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
         <StyledText size={30} weight="bold">Month <StyledText type="primary" size={30}>tier list</StyledText></StyledText>
+        <ShareBtn />
       </View>
+
       <View style={{ gap: 20 }}>
         {topMonths.map((month, i) => {
           return (

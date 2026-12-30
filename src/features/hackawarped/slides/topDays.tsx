@@ -3,9 +3,9 @@ import StyledText from "@/components/ui/text"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
-import { ScrollView, useWindowDimensions, View } from "react-native"
-import { ContributionGraph } from "react-native-chart-kit/v2"
+import { useWindowDimensions, View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function TopDays() {
   const { data, year } = useHackawarpped()
@@ -16,7 +16,11 @@ export default function TopDays() {
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
-      <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Days</StyledText></StyledText>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+        <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Days</StyledText></StyledText>
+        <ShareBtn />
+      </View>
+
       <View style={{ gap: 20 }}>
         {topDays.map((proj, i) => {
           return (

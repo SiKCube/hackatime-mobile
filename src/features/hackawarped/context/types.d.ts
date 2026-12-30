@@ -12,7 +12,8 @@ export interface HackawarpedCtxType {
     general: GeneralStats | null
     dateRelated: GeneralDateRelated | null
   }
-  progress: number
+  progress: number,
+  shareScreen: () => void
 }
 
 export interface GeneralDateRelated {

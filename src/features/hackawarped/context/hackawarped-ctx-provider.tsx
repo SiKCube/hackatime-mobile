@@ -1,9 +1,11 @@
 import { useAuthCtx } from "@/features/auth-ctx/auth-ctx-provider";
-import { createContext, useContext, useState } from "react";
+import { shareAsync } from "expo-sharing";
+import { createContext, useContext, useRef, useState } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
+import ViewShot from "react-native-view-shot";
 import useDays from "./hooks/useDays";
 import useTopStats from "./hooks/useTopStats";
 import { HackawarpedCtxType } from "./types";
-import { Text } from "react-native";
 
 const DEFAULT: HackawarpedCtxType = {
   slide: 0,
@@ -16,7 +18,8 @@ const DEFAULT: HackawarpedCtxType = {
   data: {
     dateRelated: null,
     general: null
-  }
+  },
+  shareScreen: () => { }
 }
 
 const HackawarpedCtx = createContext<HackawarpedCtxType>(DEFAULT)
@@ -32,12 +35,22 @@ export default function HackawarpedCtxProvider({ children }: { children: React.R
     loading, error, progress
   } = useDays(year)
 
+  const ref = useRef(null)
+
+  const takePhoto = () => {
+    ref!.current!.capture().then(uri => {
+      console.log(uri)
+
+      shareAsync(uri, { dialogTitle: `My Hackawarped ${year}` })
+    })
+  }
+
   return (
     <HackawarpedCtx.Provider value={{
       slide, setSlide,
       year, setYear,
       error,
-      loading, progress, 
+      loading, progress,
       data: {
         dateRelated: {
           chillWeek: badWeek,
@@ -48,9 +61,17 @@ export default function HackawarpedCtxProvider({ children }: { children: React.R
           topDays: topDays
         },
         general: generalStats
-      }
+      },
+      shareScreen: takePhoto
     }}>
-      {children}
+      <SafeAreaView style={{ position: "relative" }}>
+        <ViewShot
+          ref={ref}
+          options={{ format: "jpg", quality: 0.9, fileName: "hackawarped" }}
+        >
+          {children}
+        </ViewShot>
+      </SafeAreaView>
     </HackawarpedCtx.Provider>
   )
 };

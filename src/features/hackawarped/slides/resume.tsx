@@ -5,9 +5,10 @@ import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function Resume() {
-  const { data, year } = useHackawarpped()
+  const { data, year, shareScreen } = useHackawarpped()
   const { themeData } = useTheme()
 
   const topProj = data.general?.top3Projects ?? []
@@ -22,9 +23,11 @@ export default function Resume() {
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ gap: 20 }}>
-        <View style={{ alignItems: "flex-start" }}>
-          <StyledText size={30} weight="bold">My <StyledText type="primary" size={30}>Hackawarpped</StyledText> {year}</StyledText>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+          <StyledText size={30} weight="bold"><StyledText type="primary" size={30}>Hackawarpped</StyledText> {year}</StyledText>
+          <ShareBtn />
         </View>
+
         <View style={{ width: "100%", justifyContent: "space-between", gap: 20 }}>
           <StyledCard>
             <StyledText weight="bold">Top Projects</StyledText>

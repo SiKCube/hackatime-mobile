@@ -5,6 +5,7 @@ import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function TopLengs() {
   const { data } = useHackawarpped()
@@ -16,8 +17,9 @@ export default function TopLengs() {
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
-      <View style={{ alignItems: "flex-start" }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between",  alignItems: "center", width: "100%" }}>
         <StyledText size={30} weight="bold">Top 5 <StyledText type="primary" size={30}>languages</StyledText></StyledText>
+        <ShareBtn />
       </View>
       <View style={{ gap: 20, flexDirection: "row", flexWrap: "wrap", justifyContent: "center" }}>
         {topLengs.map((proj, i) => {

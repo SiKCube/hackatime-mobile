@@ -5,6 +5,7 @@ import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function TopProyects() {
   const { data } = useHackawarpped()
@@ -18,7 +19,10 @@ export default function TopProyects() {
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ alignItems: "flex-start" }}>
-        <StyledText size={30} weight="bold">Top 3 <StyledText type="primary" size={30}>projects</StyledText></StyledText>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+          <StyledText size={30} weight="bold">Top 3 <StyledText type="primary" size={30}>projects</StyledText></StyledText>
+          <ShareBtn />
+        </View>
         <StyledText type="seconday">{gethoursAndMinutes(totalTop3)} spend in this projects</StyledText>
       </View>
       <View style={{ gap: 20 }}>
@@ -29,7 +33,7 @@ export default function TopProyects() {
                 <StyledText type="seconday">{proj.name}</StyledText>
                 {i === 0 ?
                   <Ionicons name="trophy" size={24} color={themeData.primary} />
-                  : 
+                  :
                   <StyledText weight="bold" type="primary">{i + 1}</StyledText>
                 }
               </View>

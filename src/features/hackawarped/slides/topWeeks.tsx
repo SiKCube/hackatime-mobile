@@ -5,6 +5,7 @@ import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
 import { useWindowDimensions, View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
+import ShareBtn from "../share-btn"
 
 export default function TopWeek() {
   const { data, year } = useHackawarpped()
@@ -16,7 +17,11 @@ export default function TopWeek() {
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
-      <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Weeks</StyledText> and chillest</StyledText>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+        <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Weeks</StyledText> and chillest</StyledText>
+        <ShareBtn />
+      </View>
+
       <View style={{ gap: 20 }}>
         {topWeeks.map((proj, i) => {
           return (
