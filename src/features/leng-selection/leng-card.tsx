@@ -23,7 +23,7 @@ export default function LengCard({ lengName, leng }: Props) {
           <Ionicons
             name="language"
             size={20}
-            color={themeData.on_primary}
+            color={themeData.surface_content}
           />
           <StyledText size={20} weight="bold">{lengName}</StyledText>
         </View>

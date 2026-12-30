@@ -132,7 +132,7 @@ const SPANISH: LengJSON = {
       welcome: "asdas"
     },
     "/in-app/settings/leng": {
-      welcome: "asdas"
+      title: "Lenguaje",
     },
     "/in-app/settings/programs": {
       welcome: "asdas"
