@@ -2,6 +2,7 @@ import StyledCard from "@/components/ui/card";
 import StyledText from "@/components/ui/text";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Rect } from "react-native-svg";
+import { useI18n } from "../i18n/context/i18n-ctx-provider";
 import { Theme, ThemeName } from "./context/theme";
 import { useTheme } from "./context/theme-ctx-provider";
 
@@ -12,6 +13,7 @@ export default function ThemeCard({
   input, muted, on_primary, primary, secondary, text_muted, name, namekey
 }: Theme) {
   const { setTheme, theme } = useTheme()
+  const { Traductor } = useI18n()
 
   return (
     <Pressable onPress={() => setTheme(namekey as ThemeName)}>
@@ -20,7 +22,9 @@ export default function ThemeCard({
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <StyledText weight="bold" size={20}>{name}</StyledText>
             {
-              theme === namekey && <StyledText weight="bold" type="primary">Selected</StyledText>
+              theme === namekey && <StyledText weight="bold" type="primary">
+                {Traductor?.t("routes./in-app/settings/theme.selected")}
+              </StyledText>
             }
           </View>
           <View style={{ padding: 10, backgroundColor: darker, borderRadius: 10, gap: 7 }}>

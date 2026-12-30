@@ -138,7 +138,8 @@ const ENGLISH: LengJSON = {
       welcome: "asdas"
     },
     "/in-app/settings/theme": {
-      welcome: "asdas"
+      title: "Pick a theme",
+      selected: "Selected"
     },
   },
   generals: {
