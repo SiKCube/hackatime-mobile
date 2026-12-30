@@ -2,6 +2,7 @@ import Alert from "@/components/alert";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import StyledButton from "@/components/ui/button";
 import StyledText from "@/components/ui/text";
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider";
 import { useTheme } from "@/features/theme/context/theme-ctx-provider";
 import { Ionicons } from "@expo/vector-icons";
 import axios from "axios";
@@ -15,6 +16,7 @@ export default function ContributionsList() {
   const [loading, setLoading] = useState<boolean>(false)
 
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const [data, setData] = useState<ContributorItem[]>([])
 
@@ -48,7 +50,7 @@ export default function ContributionsList() {
     <>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <StyledText size={20} weight="bold">
-          Contributors
+          {Traductor?.t("routes./in-app/settings/about.contributors")}
         </StyledText>
         <StyledButton type="primary" onClick={fetch}>
           <Ionicons

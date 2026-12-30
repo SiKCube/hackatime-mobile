@@ -115,7 +115,18 @@ const SPANISH: LengJSON = {
       }
     },
     "/in-app/settings/about": {
-      welcome: "asdas"
+      title: "Nosotros",
+      contributors: "Contribuidores",
+      repoOptions: {
+        repo: {
+          title: "Repositorio",
+          desc: "Checa nuesto repo!"
+        },
+        star: {
+          title: "Danos una estrella",
+          desc: "Una forma de mostrar apoyo, y solo es un click"
+        }
+      }
     },
     "/in-app/settings/hackawarped": {
       welcome: "asdas"
