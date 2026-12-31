@@ -2,10 +2,10 @@ import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
-import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
 import ShareBtn from "../share-btn"
+import { Ionicons } from "@expo/vector-icons"
 
 export default function Resume() {
   const { data, year, shareScreen } = useHackawarpped()
@@ -15,19 +15,18 @@ export default function Resume() {
   const topLengs = data.general?.top5Lengs ?? []
   const totalSecs = data.general?.totalsecs ?? 0
 
-  const bestSreake = data.dateRelated?.topStreak ?? 0
+  const bestStreak = data.dateRelated?.topStreak ?? 0
   const bestDay = data.dateRelated?.topDays ?? []
   const bestWeek = data.dateRelated?.topWeeks ?? []
   const bestMonth = data.dateRelated?.topMonths ?? []
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+        <StyledText size={30} weight="bold"><StyledText type="primary" size={30}>Hackawarpped</StyledText> {year}</StyledText>
+        <ShareBtn />
+      </View>
       <View style={{ gap: 20 }}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-          <StyledText size={30} weight="bold"><StyledText type="primary" size={30}>Hackawarpped</StyledText> {year}</StyledText>
-          <ShareBtn />
-        </View>
-
         <View style={{ width: "100%", justifyContent: "space-between", gap: 20 }}>
           <StyledCard>
             <StyledText weight="bold">Top Projects</StyledText>
@@ -57,17 +56,18 @@ export default function Resume() {
           </StyledCard>
         </View>
         <StyledCard>
-          <StyledText weight="bold">Time</StyledText>
-          <StyledText weight="bold" size={45}>{gethoursAndMinutes(totalSecs)}</StyledText>
-          <View style={{ justifyContent: "space-between", flexDirection: "row" }}>
+          <StyledText weight="bold">Bests</StyledText>
+          <View style={{ justifyContent: "space-between", flexDirection: "row", marginTop: 5 }}>
             <View style={{ alignItems: "center" }}>
-              <View style={{ flexDirection: "row", alignItems: "center" }}>
-                <Ionicons name="flame" size={30} color={themeData.primary} />
+              <View style={{ alignItems: "center" }}>
                 <StyledText type="primary" weight="bold">
-                  {bestSreake}
+                  {bestWeek[0].name}
+                </StyledText>
+                <StyledText type="primary" weight="bold">
+                  {gethoursAndMinutes(bestWeek[0].secs)}
                 </StyledText>
               </View>
-              <StyledText type="seconday" size={13}>Best streak</StyledText>
+              <StyledText type="seconday" size={13}>Best week</StyledText>
             </View>
             <View style={{ alignItems: "center" }}>
               <StyledText type="primary" weight="bold">
@@ -85,11 +85,25 @@ export default function Resume() {
               <StyledText type="primary" weight="bold">
                 {gethoursAndMinutes(bestMonth[0].secs)}
               </StyledText>
-              <StyledText type="seconday" size={13}>Best monthk</StyledText>
+              <StyledText type="seconday" size={13}>Best month</StyledText>
             </View>
           </View>
         </StyledCard>
       </View>
+      <StyledCard>
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <StyledText type="seconday">Total time</StyledText>
+          <View style={{ flexDirection: "row" }}>
+            <Ionicons
+              name="flame"
+              color={themeData.primary}
+              size={20}
+            />
+            <StyledText type="primary" weight="bold">{bestStreak}</StyledText>
+          </View>
+        </View>
+        <StyledText weight="bold" size={45}>{gethoursAndMinutes(totalSecs)}</StyledText>
+      </StyledCard>
     </View>
   )
 

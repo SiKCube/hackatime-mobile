@@ -14,6 +14,11 @@ export default function TopDays() {
 
   const topDays = data.dateRelated?.topDays ?? []
 
+  let totalDays = 0
+  topDays.map((top) => {
+    totalDays += top.secs
+  })
+
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
@@ -39,7 +44,7 @@ export default function TopDays() {
         })}
       </View>
       <StyledCard>
-        <StyledText type="seconday">Hola</StyledText>
+        <StyledText type="seconday">An total of {gethoursAndMinutes(totalDays)}</StyledText>
       </StyledCard>
     </View>
   )

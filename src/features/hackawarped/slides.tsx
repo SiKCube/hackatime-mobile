@@ -14,7 +14,6 @@ import TotalTime from "./slides/totalTime";
 import Waiting from "./slides/waiting";
 import Welcome from "./slides/welcome";
 import TabDots from "./tabDots";
-import StyledButton from "@/components/ui/button";
 
 export const SLIDES: React.ReactNode[] = [
   <SelectYear key={0} />,

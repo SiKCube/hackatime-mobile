@@ -6,7 +6,7 @@ import StyledText from "@/components/ui/text";
 
 export default function TabDots({ slides }: { slides: React.ReactNode[] }) {
   const { themeData } = useTheme()
-  const { slide, setSlide, year } = useHackawarpped()
+  const { slide, setSlide } = useHackawarpped()
   const { width } = useWindowDimensions()
 
   const size = ((width - 40) / (slides.length - 2))
@@ -37,7 +37,7 @@ export default function TabDots({ slides }: { slides: React.ReactNode[] }) {
           })
         }
       </Svg>
-      <StyledText size={12} type="seconday">Hackawarpped {year}</StyledText>
+      <StyledText size={12} type="seconday">Hackatime Mobile</StyledText>
     </View>
   )
 }

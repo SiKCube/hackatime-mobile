@@ -10,7 +10,6 @@ import ShareBtn from "../share-btn"
 export default function TopWeek() {
   const { data, year } = useHackawarpped()
   const { themeData } = useTheme()
-  const { width } = useWindowDimensions()
 
   const topWeeks = data.dateRelated?.topWeeks ?? []
   const badWeek = data.dateRelated?.chillWeek!
@@ -40,10 +39,10 @@ export default function TopWeek() {
         })}
         <StyledCard>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5, justifyContent: "space-between" }}>
-            <StyledText type="seconday">{badWeek.name}</StyledText>
+            <StyledText type="seconday">Chillest week</StyledText>
             <Ionicons name="trending-down" size={24} color={themeData.primary} />
           </View>
-          <StyledText type="primary" weight="bold" size={35}>{badWeek.secs}</StyledText>
+          <StyledText type="primary" weight="bold" size={35}>{badWeek.name}</StyledText>
         </StyledCard>
       </View>
       <View></View>

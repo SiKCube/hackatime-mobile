@@ -11,7 +11,13 @@ export default function TopMonths() {
   const { data } = useHackawarpped()
   const { themeData } = useTheme()
 
+  const totalSecs = data.general?.totalsecs ?? 0 
   const topMonths = data.dateRelated?.topMonths ?? []
+
+  let totalTop3 = 0
+  topMonths.map((topMonths) => {
+    totalTop3 += topMonths.secs
+  })
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
@@ -44,8 +50,8 @@ export default function TopMonths() {
         })}
       </View>
       <StyledCard>
-        {/* <StyledText type="primary" weight="bold" size={25}>{((totalTop3 * 100) / totalSecs).toFixed(2)}%</StyledText> */}
-        <StyledText type="seconday">Of your total time was spend on your tops</StyledText>
+        <StyledText type="primary" weight="bold" size={25}>{((totalTop3 * 100) / totalSecs).toFixed(2)}%</StyledText>
+        <StyledText type="seconday">Of your total time was spend on your top months</StyledText>
       </StyledCard>
 
     </View>
