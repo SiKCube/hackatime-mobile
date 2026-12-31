@@ -1,15 +1,17 @@
 import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
+import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
 import ShareBtn from "../share-btn"
-import { Ionicons } from "@expo/vector-icons"
 
 export default function Resume() {
-  const { data, year, shareScreen } = useHackawarpped()
+  const { data, year } = useHackawarpped()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const topProj = data.general?.top3Projects ?? []
   const topLengs = data.general?.top5Lengs ?? []
@@ -29,7 +31,7 @@ export default function Resume() {
       <View style={{ gap: 20 }}>
         <View style={{ width: "100%", justifyContent: "space-between", gap: 20 }}>
           <StyledCard>
-            <StyledText weight="bold">Top Projects</StyledText>
+            <StyledText weight="bold">{Traductor?.t("routes./in-app/settings/hackawarped.resume.topProjects")}</StyledText>
             <View style={{ gap: 20, flexDirection: "row", flexWrap: "wrap", marginTop: 5 }}>
               {topProj.map((proj, i) => {
                 return (
@@ -42,7 +44,7 @@ export default function Resume() {
             </View>
           </StyledCard>
           <StyledCard>
-            <StyledText weight="bold">Top Languages</StyledText>
+            <StyledText weight="bold">{Traductor?.t("routes./in-app/settings/hackawarped.resume.topLanguages")}</StyledText>
             <View style={{ gap: 20, flexDirection: "row", flexWrap: "wrap", marginTop: 5 }}>
               {topLengs.map((leng, i) => {
                 if (i < 3) return (
@@ -56,7 +58,7 @@ export default function Resume() {
           </StyledCard>
         </View>
         <StyledCard>
-          <StyledText weight="bold">Bests</StyledText>
+          <StyledText weight="bold">{Traductor?.t("routes./in-app/settings/hackawarped.resume.bests.title")}</StyledText>
           <View style={{ justifyContent: "space-between", flexDirection: "row", marginTop: 5 }}>
             <View style={{ alignItems: "center" }}>
               <View style={{ alignItems: "center" }}>
@@ -67,7 +69,7 @@ export default function Resume() {
                   {gethoursAndMinutes(bestWeek[0].secs)}
                 </StyledText>
               </View>
-              <StyledText type="seconday" size={13}>Best week</StyledText>
+              <StyledText type="seconday" size={13}>{Traductor?.t("routes./in-app/settings/hackawarped.resume.bests.bestWeek")}</StyledText>
             </View>
             <View style={{ alignItems: "center" }}>
               <StyledText type="primary" weight="bold">
@@ -76,7 +78,7 @@ export default function Resume() {
               <StyledText type="primary" weight="bold">
                 {gethoursAndMinutes(bestDay[0].secs)}
               </StyledText>
-              <StyledText type="seconday" size={13}>Best day</StyledText>
+              <StyledText type="seconday" size={13}>{Traductor?.t("routes./in-app/settings/hackawarped.resume.bests.bestDay")}</StyledText>
             </View>
             <View style={{ alignItems: "center" }}>
               <StyledText type="primary" weight="bold">
@@ -85,14 +87,14 @@ export default function Resume() {
               <StyledText type="primary" weight="bold">
                 {gethoursAndMinutes(bestMonth[0].secs)}
               </StyledText>
-              <StyledText type="seconday" size={13}>Best month</StyledText>
+              <StyledText type="seconday" size={13}>{Traductor?.t("routes./in-app/settings/hackawarped.resume.bests.bestMonth")}</StyledText>
             </View>
           </View>
         </StyledCard>
       </View>
       <StyledCard>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <StyledText type="seconday">Total time</StyledText>
+          <StyledText type="seconday">{Traductor?.t("routes./in-app/settings/hackawarped.resume.totalTime")}</StyledText>
           <View style={{ flexDirection: "row" }}>
             <Ionicons
               name="flame"

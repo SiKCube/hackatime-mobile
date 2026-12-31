@@ -1,15 +1,17 @@
 import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
-import { useWindowDimensions, View } from "react-native"
+import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
 import ShareBtn from "../share-btn"
 
 export default function TopWeek() {
   const { data, year } = useHackawarpped()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const topWeeks = data.dateRelated?.topWeeks ?? []
   const badWeek = data.dateRelated?.chillWeek!
@@ -17,7 +19,9 @@ export default function TopWeek() {
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-        <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Weeks</StyledText> and chillest</StyledText>
+        <StyledText size={30} weight="bold">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topWeeks.title")}
+        </StyledText>
         <ShareBtn />
       </View>
 
@@ -39,7 +43,9 @@ export default function TopWeek() {
         })}
         <StyledCard>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5, justifyContent: "space-between" }}>
-            <StyledText type="seconday">Chillest week</StyledText>
+            <StyledText type="seconday">
+              {Traductor?.t("routes./in-app/settings/hackawarped.topWeeks.chillestWeek")}
+            </StyledText>
             <Ionicons name="trending-down" size={24} color={themeData.primary} />
           </View>
           <StyledText type="primary" weight="bold" size={35}>{badWeek.name}</StyledText>

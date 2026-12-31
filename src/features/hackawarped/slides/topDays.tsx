@@ -1,16 +1,17 @@
 import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
-import { useWindowDimensions, View } from "react-native"
+import { View } from "react-native"
 import { useHackawarpped } from "../context/hackawarped-ctx-provider"
 import ShareBtn from "../share-btn"
 
 export default function TopDays() {
   const { data, year } = useHackawarpped()
   const { themeData } = useTheme()
-  const { width } = useWindowDimensions()
+  const { Traductor } = useI18n()
 
   const topDays = data.dateRelated?.topDays ?? []
 
@@ -22,7 +23,9 @@ export default function TopDays() {
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-        <StyledText size={30} weight="bold">Best <StyledText type="primary" size={30}>Days</StyledText></StyledText>
+        <StyledText size={30} weight="bold">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topDays.title")}
+        </StyledText>
         <ShareBtn />
       </View>
 
@@ -44,7 +47,9 @@ export default function TopDays() {
         })}
       </View>
       <StyledCard>
-        <StyledText type="seconday">An total of {gethoursAndMinutes(totalDays)}</StyledText>
+        <StyledText type="seconday">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topDays.totalOf", { total: gethoursAndMinutes(totalDays) })}
+        </StyledText>
       </StyledCard>
     </View>
   )

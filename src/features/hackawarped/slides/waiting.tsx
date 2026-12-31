@@ -1,16 +1,18 @@
 import StyledText from "@/components/ui/text";
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider";
 import { useTheme } from "@/features/theme/context/theme-ctx-provider";
+import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import Svg, { Rect } from "react-native-svg";
 import { useHackawarpped } from "../context/hackawarped-ctx-provider";
-import { useEffect } from "react";
 
 export default function Waiting() {
   const { progress, loading, setSlide } = useHackawarpped()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   useEffect(() => {
-    if (loading === false) setSlide(2) 
+    if (loading === false) setSlide(2)
   }, [loading])
 
   return (
@@ -21,7 +23,7 @@ export default function Waiting() {
       />
       <View style={{ alignItems: "center", justifyContent: "center", gap: 18, width: "100%" }}>
         <StyledText type="seconday" size={17}>
-          Getting your data...
+          {Traductor?.t("routes./in-app/settings/hackawarped.waiting.title")}
         </StyledText>
         <Svg height={20} width={"100%"}>
           <Rect

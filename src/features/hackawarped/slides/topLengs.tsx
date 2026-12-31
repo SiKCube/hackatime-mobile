@@ -1,5 +1,6 @@
 import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
@@ -10,6 +11,7 @@ import ShareBtn from "../share-btn"
 export default function TopLengs() {
   const { data } = useHackawarpped()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const topLengs = data.general?.top5Lengs ?? []
   let totalTop5 = 0
@@ -17,8 +19,10 @@ export default function TopLengs() {
 
   return (
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between",  alignItems: "center", width: "100%" }}>
-        <StyledText size={30} weight="bold">Top 5 <StyledText type="primary" size={30}>languages</StyledText></StyledText>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+        <StyledText size={30} weight="bold">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topLengs.title")}
+        </StyledText>
         <ShareBtn />
       </View>
       <View style={{ gap: 20, flexDirection: "row", flexWrap: "wrap", justifyContent: "center" }}>
@@ -36,7 +40,9 @@ export default function TopLengs() {
               <StyledText type="primary" weight="bold" size={25}>{gethoursAndMinutes(proj.secs)}</StyledText>
               {
                 i == 0 ?
-                  <StyledText size={13} type="seconday">{gethoursAndMinutes(proj.secs - topLengs[1].secs)} more that the top 2</StyledText>
+                  <StyledText size={13} type="seconday">
+                    {Traductor?.t("routes./in-app/settings/hackawarped.topLengs.moreThatTop2", { secs: gethoursAndMinutes(proj.secs - topLengs[1].secs) })}
+                  </StyledText>
                   :
                   null
               }
@@ -45,7 +51,9 @@ export default function TopLengs() {
         })}
       </View>
       <StyledCard>
-        <StyledText type="seconday">{gethoursAndMinutes(totalTop5)} spend in this languages</StyledText>
+        <StyledText type="seconday">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topLengs.totalSpend", { total: gethoursAndMinutes(totalTop5) })}
+        </StyledText>
       </StyledCard>
     </View>
   )

@@ -1,5 +1,6 @@
 import StyledCard from "@/components/ui/card"
 import StyledText from "@/components/ui/text"
+import { useI18n } from "@/features/i18n/context/i18n-ctx-provider"
 import { gethoursAndMinutes } from "@/features/stats/get-stats"
 import { useTheme } from "@/features/theme/context/theme-ctx-provider"
 import { Ionicons } from "@expo/vector-icons"
@@ -10,6 +11,7 @@ import ShareBtn from "../share-btn"
 export default function TopProyects() {
   const { data } = useHackawarpped()
   const { themeData } = useTheme()
+  const { Traductor } = useI18n()
 
   const topProj = data.general?.top3Projects ?? []
   let totalTop3 = 0
@@ -20,10 +22,14 @@ export default function TopProyects() {
     <View style={{ height: "95%", justifyContent: "space-between", marginLeft: 20, marginRight: 20 }}>
       <View style={{ alignItems: "flex-start" }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-          <StyledText size={30} weight="bold">Top 3 <StyledText type="primary" size={30}>projects</StyledText></StyledText>
+          <StyledText size={30} weight="bold">
+            {Traductor?.t("routes./in-app/settings/hackawarped.topProyects.title")}
+          </StyledText>
           <ShareBtn />
         </View>
-        <StyledText type="seconday">{gethoursAndMinutes(totalTop3)} spend in this projects</StyledText>
+        <StyledText type="seconday">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topProyects.totalSpend", { total: gethoursAndMinutes(totalTop3) })}
+        </StyledText>
       </View>
       <View style={{ gap: 20 }}>
         {topProj.map((proj, i) => {
@@ -40,7 +46,10 @@ export default function TopProyects() {
               <StyledText type="primary" weight="bold" size={35}>{gethoursAndMinutes(proj.secs)}</StyledText>
               {
                 i == 0 ?
-                  <StyledText size={13} type="seconday">{gethoursAndMinutes(proj.secs - topProj[1].secs)} more that the top 2</StyledText>
+                  <StyledText size={13} type="seconday">
+                    {Traductor?.t("routes./in-app/settings/hackawarped.topProyects.morethatTop2",
+                      { secs: gethoursAndMinutes(proj.secs - topProj[1].secs) })}
+                  </StyledText>
                   :
                   null
               }
@@ -50,7 +59,9 @@ export default function TopProyects() {
       </View>
       <StyledCard>
         <StyledText type="primary" weight="bold" size={25}>{((totalTop3 * 100) / totalSecs).toFixed(2)}%</StyledText>
-        <StyledText type="seconday">Of your total time was spend on your tops</StyledText>
+        <StyledText type="seconday">
+          {Traductor?.t("routes./in-app/settings/hackawarped.topProyects.ofYourTotalTime")}
+        </StyledText>
       </StyledCard>
     </View>
   )

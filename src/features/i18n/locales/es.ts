@@ -129,7 +129,65 @@ const SPANISH: LengJSON = {
       }
     },
     "/in-app/settings/hackawarped": {
-      welcome: "asdas"
+      selectDay: {
+        title: "Escoje un año"
+      },
+      waiting: {
+        title: "Obteniendo tus datos..."
+      },
+      welcome: {
+        frase: "Un año pasa, vamos a verlo",
+        tabBorders: "Haz click en los bordes para ir atras y adelante"
+      },
+      totalTime: {
+        title: "Tiempo total",
+        seconds: "%{total} segundos",
+        daysWithOutStop: "Dias sin parar!",
+        ofTheYear: "Del año"
+      },
+      topProyects: {
+        title: "Mejores proyectos",
+        totalSpend: "%{total} invertidos en estos proyectos",
+        morethatTop2: "%{secs} mas que el top 2",
+        ofYourTotalTime: "De tu tiempo total fue invertido en tus tops"
+      },
+      topLengs: {
+        title: "Mejores 5 lenguajes",
+        totalSpend: "%{total} invertidos en estos proyectos",
+        moreThatTop2: "%{secs} mas que el top 2"
+      },
+      bestStreak: {
+        title: "Tu mejor racha",
+        days: "Dias",
+        comment: {
+          good: "Buen numero!",
+          goodStart: "Siempre se empieza con algo"
+        }
+      },
+      topDays: {
+        title: "Mejores dias",
+        totalOf: "Un total de %{total}"
+      },
+      topWeeks: {
+        title: "Mejores semanas y la mas calmada",
+        chillestWeek: "Semana mas calmada"
+      },
+      topMonths: {
+        title: "Mejores meses",
+        ofYourTotal: "De tu tiempo total fue invertidos en tus mejores meses",
+        moreThatTop2: "%{secs} mas que el top 2"
+      },
+      resume: {
+        topProjects: "Mejores proyectos",
+        topLanguages: "Mejores lenguajes",
+        bests: {
+          title: "Mejores",
+          bestWeek: "Mejor semana",
+          bestDay: "Mejor dia",
+          bestMonth: "Mejor mes"
+        },
+        totalTime: "Tiempo total"
+      }
     },
     "/in-app/settings/leng": {
       title: "Lenguaje",
@@ -152,7 +210,7 @@ const SPANISH: LengJSON = {
     leaderboard: "Tablero",
     goal: "Objetivos",
     settings: "Ajustes"
-  } 
+  }
 }
 
 export default SPANISH

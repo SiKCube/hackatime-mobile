@@ -129,7 +129,65 @@ const ENGLISH: LengJSON = {
       }
     },
     "/in-app/settings/hackawarped": {
-      welcome: "asdas"
+      selectDay: {
+        title: "Select a year"
+      },
+      waiting: {
+        title: "Getting your data..."
+      },
+      welcome: {
+        frase: "A year goes on, let's see it",
+        tabBorders: "Tab the borders to go back and forward."
+      },
+      totalTime: {
+        title: "Total time",
+        seconds: "%{total} seconds",
+        daysWithOutStop: "Days straight without stop!",
+        ofTheYear: "Of the year"
+      },
+      topProyects: {
+        title: "Top projects",
+        totalSpend: "%{total} spend in this projects",
+        morethatTop2: "%{secs} more that the top 2",
+        ofYourTotalTime: "Of your total time was spend on your tops"
+      },
+      topLengs: {
+        title: "Top 5 languages",
+        totalSpend: "%{total} spend in this languages",
+        moreThatTop2: "%{secs} more that the top 2"
+      },
+      bestStreak: {
+        title: "Your best streak",
+        days: "Days",
+        comment: {
+          good: "Good number!",
+          goodStart: "You always start with something"
+        }
+      },
+      topDays: {
+        title: "Best Days",
+        totalOf: "An total of %{total}"
+      },
+      topWeeks: {
+        title: "Best Weeks and chillest",
+        chillestWeek: "Chillest week"
+      },
+      topMonths: {
+        title: "Month tier list",
+        ofYourTotal: "Of your total time was spend on your top months",
+        moreThatTop2: "%{secs} more that the top 2"
+      },
+      resume: {
+        topProjects: "Top Projects",
+        topLanguages: "Top Languages",
+        bests: {
+          title: "Best",
+          bestWeek: "Best week",
+          bestDay: "Best day",
+          bestMonth: "Best month"
+        },
+        totalTime: "Total time"
+      }
     },
     "/in-app/settings/leng": {
       title: "Language",
